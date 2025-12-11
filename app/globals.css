@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant hover (&:hover);
 
 :root {
   --background: #ffffff;
@@ -23,4 +24,39 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.fade-border {
+  position: relative;
+}
+
+.fade-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, #2A2A28, #222221);
+  mask:
+    linear-gradient(to bottom, black 0%, transparent 30%, transparent 70%, black 100%) left / 1px 100% no-repeat,
+    linear-gradient(to bottom, black 0%, transparent 30%, transparent 70%, black 100%) right / 1px 100% no-repeat;
+  -webkit-mask:
+    linear-gradient(to bottom, black 0%, transparent 30%, transparent 70%, black 100%) left / 1px 100% no-repeat,
+    linear-gradient(to bottom, black 0%, transparent 30%, transparent 70%, black 100%) right / 1px 100% no-repeat;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 18s linear infinite;
 }
