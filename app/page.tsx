@@ -7,6 +7,9 @@ import Image from "next/image";
 
 import NavBar from "@/components/Navbar";
 
+import ApplyForJobForm from "./forms/CandidateForm";
+import RequestWorkerForm from "./forms/EmployerForm";
+
 const navItems = [
   { name: "Home", href: "#" },
   { name: "About Us", href: "#" },
@@ -18,6 +21,7 @@ const navItems = [
 
 // --- Updated Home Component (with NavBar and Section IDs) ---
 export default function Home() {
+  const [activeForm, setActiveForm] = useState<"job" | "worker">("job");
 
   return (
     <div className="min-h-screen w-full bg-[#191918] text-white">
@@ -55,7 +59,6 @@ export default function Home() {
 
       {/* Hero Section with FADE BORDER */}
       <section className="relative isolate mx-auto max-w-7xl px-6 py-20 lg:px-8 fade-border">
-
         <div className="grid min-h-[85vh] grid-cols-1 items-center gap-12 lg:grid-cols-2">
           {/* Text Content */}
           <div className="flex flex-col gap-8">
@@ -178,15 +181,185 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="border-y border-[#2A2A28] text-white">
+        <div className="relative isolate fade-border mx-auto max-w-7xl px-6 py-20 lg:px-8">
+          {/* CHANGED: items-center to items-start */}
+          <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-2">
 
-      {/*  */}
-      <section className="border-y border-[#2A2A28]">
-        <section className="relative isolate mx-auto max-w-7xl px-6 py-20 lg:px-8 fade-border text-white">
-          <div className="grid min-h-[85vh] grid-cols-1 items-center gap-12 lg:grid-cols-2">
+            {/* LEFT CONTENT */}
+            <div className="flex flex-col gap-12">
+              {/* FIRST DIV: The Text Content */}
+              <div>
+                <p className="mb-4 text-sm tracking-widest text-gray-400">
+                  LEARN MORE
+                </p>
+
+                <h2 className="text-4xl font-semibold leading-tight">
+                  Your Career Information Package
+                </h2>
+
+                <p className="mt-6 max-w-md text-gray-400">
+                  Request curated job insights, open roles, and hiring updates
+                  free of charge and without obligation.
+                </p>
+              </div>
+
+              {/* SECOND DIV: The Buttons (Centered horizontally) */}
+              <div className="flex flex-wrap justify-center lg:justify-start gap-6 py-2">
+                <button
+                  onClick={() => setActiveForm("job")}
+                  className={`group relative flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold transition-all duration-300 active:scale-95 shadow-sm
+              ${activeForm === "job"
+                      ? "bg-orange-500 text-white shadow-orange-200 hover:bg-orange-600"
+                      : "bg-white text-gray-700 border border-gray-100 hover:border-orange-200 hover:shadow-gray-100"
+                    }`}
+                >
+                  <span>Apply for Job</span>
+                  <svg className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${activeForm === 'job' ? 'text-white' : 'text-orange-500'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                </button>
+
+                <button
+                  onClick={() => setActiveForm("worker")}
+                  className={`group relative flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold transition-all duration-300 active:scale-95 shadow-sm
+              ${activeForm === "worker"
+                      ? "bg-orange-500 text-white shadow-orange-200 hover:bg-orange-600"
+                      : "bg-white text-gray-700 border border-gray-100 hover:border-orange-200 hover:shadow-gray-100"
+                    }`}
+                >
+                  <span>Request Worker</span>
+                  <svg className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${activeForm === 'worker' ? 'text-white' : 'text-orange-500'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                </button>
+              </div>
+            </div>
+
+            {/* RIGHT FORM */}
+            <div className="rounded-xl border border-white/10 bg-gradient-to-b from-white/5 to-transparent p-8 backdrop-blur">
+              {activeForm === 'job' ? <ApplyForJobForm /> : <RequestWorkerForm />}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-[#2A2A28] text-white">
+        <div className="relative isolate mx-auto max-w-7xl px-6 py-20 lg:px-8 fade-border">
+          <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
+
+            {/* LEFT CONTENT: Contact Info or Heading */}
+            <div className="flex flex-col gap-6">
+              <div>
+                <p className="text-xs font-bold tracking-[0.2em] text-orange-500 uppercase mb-4">
+                  Find Us
+                </p>
+                <h2 className="text-4xl font-semibold leading-tight mb-6">
+                  Visit Our Office
+                </h2>
+                <p className="text-gray-400 max-w-md text-lg">
+                  We're located in the heart of the tech district. Stop by for a coffee and a chat about your next career move.
+                </p>
+              </div>
+
+              <div className="space-y-4 text-gray-300">
+                <div className="flex items-center gap-4">
+                  <div className="bg-[#2A2A28] p-3 rounded-full text-orange-500">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                  </div>
+                  <span>Bishnu Galli Dhumbarahi Height, Kathmandu, Nepal.</span>
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT CONTENT: The Map */}
+            <div className="relative w-full h-[400px] lg:h-[500px] rounded-2xl overflow-hidden border border-[#2A2A28] shadow-2xl">
+              <iframe
+                src="https://www.google.com/maps?q=Applied+Value+Management+Dhumbarahi+Height+Kathmandu&output=embed"
+                className="absolute inset-0 w-full h-full"
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              {/* Subtle overlay to make the map feel more integrated */}
+              <div className="absolute inset-0 pointer-events-none ring-1 ring-inset ring-white/10 rounded-2xl"></div>
+            </div>
 
           </div>
-        </section>
+        </div>
       </section>
+
+      <footer className="border-y border-[#2A2A28] text-white">
+        <div className="max-w-7xl mx-auto px-6 py-16 flex flex-col lg:flex-row gap-16 relative isolate fade-border">
+
+          <div className="flex w-full max-w-7xl justify-between items-center mx-auto gap-10">
+            {/* LEFT: Brand */}
+            <div className="w-full max-w-sm shrink-0">
+              <Link href="#hero">
+                <Image
+                  src="https://www.avmgmt.com.np/logo-blue.png"
+                  alt="AppOS Logo"
+                  width={150}
+                  height={60}
+                  className="h-12 w-auto mb-2"
+                />
+              </Link>
+
+              <p className="text-neutral-400 mb-6">
+                Connecting Talent
+              </p>
+
+              <div className="flex gap-3">
+                <a className="w-9 h-9 flex items-center justify-center rounded-md border border-neutral-700">
+                  IG
+                </a>
+                <a className="w-9 h-9 flex items-center justify-center rounded-md border border-neutral-700">
+                  IN
+                </a>
+              </div>
+            </div>
+
+            {/* RIGHT: Links (left-aligned & tighter) */}
+            <div className="grid grid-cols-3 gap-x-28 gap-y-6">
+              <div>
+                <h4 className="text-sm text-neutral-400 mb-3">Solutions</h4>
+                <ul className="space-y-1.5">
+                  <li><a className="hover:text-orange-500">Permanent Staffing</a></li>
+                  <li><a className="hover:text-orange-500">Contract Staffing</a></li>
+                  <li><a className="hover:text-orange-500">Executive Search</a></li>
+                  <li><a className="hover:text-orange-500">Skill Development</a></li>
+                  <li><a className="hover:text-orange-500">Outsourcing</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="text-sm text-neutral-400 mb-3">Resources</h4>
+                <ul className="space-y-1.5">
+                  <li><a className="hover:text-orange-500">Blog</a></li>
+                  <li><a className="hover:text-orange-500">About Us</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="text-sm text-neutral-400 mb-3">Help</h4>
+                <ul className="space-y-1.5">
+                  <li><a className="hover:text-orange-500">For Employees</a></li>
+                  <li><a className="hover:text-orange-500">For Companies</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-neutral-800">
+          <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-neutral-400">
+            <span>© 2025 Applied Value Management</span>
+
+            <div className="flex gap-6">
+              <a href="#" className="hover:text-orange-500">Legal Disclosure</a>
+              <a href="#" className="hover:text-orange-500">Privacy Policy</a>
+              <a href="#" className="hover:text-orange-500">Terms</a>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
