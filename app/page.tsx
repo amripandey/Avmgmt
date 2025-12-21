@@ -274,7 +274,6 @@ export default function Home() {
                 src="https://www.google.com/maps?q=Applied+Value+Management+Dhumbarahi+Height+Kathmandu&output=embed"
                 className="absolute inset-0 w-full h-full"
                 style={{ border: 0 }}
-                allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
