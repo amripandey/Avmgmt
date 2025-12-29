@@ -1,7 +1,7 @@
 "use client";
 
 import { UserCheck, UserPlus, UserSearch, GraduationCap, Package } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, RefObject } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -9,6 +9,8 @@ import NavBar from "@/components/Navbar";
 
 import ApplyForJobForm from "./forms/CandidateForm";
 import RequestWorkerForm from "./forms/EmployerForm";
+
+import { useHaloCursor } from "./hooks/useHaloCursor";
 
 const navItems = [
   { name: "Home", href: "#" },
@@ -23,8 +25,17 @@ const navItems = [
 export default function Home() {
   const [activeForm, setActiveForm] = useState<"job" | "worker">("job");
 
+  const mouseRef = useRef<HTMLDivElement>(null);
+
+  useHaloCursor(mouseRef);
+
+
   return (
     <div className="min-h-screen w-full bg-[#191918] text-white">
+      <div
+        ref={mouseRef}
+        className="halo-cursor fixed left-0 top-0 pointer-events-none z-9999"
+      />
       {/* Header */}
       <header className="sticky top-0 z-50 border-b border-[#2A2A28] bg-[#191918]/80 backdrop-blur-md">
         <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between bg-[#222221] px-6 lg:px-8">
@@ -51,9 +62,11 @@ export default function Home() {
             ))}
           </div>
 
-          <button className="rounded-lg bg-amber-500 px-6 py-2.5 font-semibold text-white shadow-md transition hover:bg-amber-600">
+
+          <button className="shine-button rounded-lg bg-amber-500 px-6 py-2.5 font-semibold text-white shadow-md transition hover:bg-amber-600">
             Get Started
           </button>
+
         </nav>
       </header>
 
@@ -70,6 +83,7 @@ export default function Home() {
             </p>
 
             <div className="flex flex-wrap gap-4">
+
               <button className="rounded-md bg-amber-500 px-8 py-4 font-semibold text-white transition hover:bg-amber-600">
                 Schedule a Call
               </button>
@@ -80,7 +94,7 @@ export default function Home() {
           </div>
 
           {/* Image Placeholder */}
-          <div className="flex items-center justify-center">
+          <div className="flex  items-center justify-center">
             <div className="h-96 w-full max-w-lg rounded-2xl bg-gray-800/40 backdrop-blur-sm flex items-center justify-center border border-gray-700/50">
               <p className="text-2xl text-gray-500">Hero Image</p>
             </div>
